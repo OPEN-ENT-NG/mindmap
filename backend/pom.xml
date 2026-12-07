@@ -25,8 +25,8 @@
     </repository>
   </repositories>
   <properties>
-    <entCoreVersion>7.0-SNAPSHOT</entCoreVersion>
-    <explorerVersion>2.6-SNAPSHOT</explorerVersion>
+    <entCoreVersion>7.0-develop-pedago-SNAPSHOT</entCoreVersion>
+    <explorerVersion>2.6-develop-pedago-SNAPSHOT</explorerVersion>
     <apacheBatikVersion>1.7</apacheBatikVersion>
     <junitVersion>4.13.2</junitVersion>
     <entCoreLibsVersion>6.16-develop-pedago-SNAPSHOT</entCoreLibsVersion>
