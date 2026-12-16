@@ -1,5 +1,7 @@
 # Mindmap Frontend
 
+React + Vite application. The package manager is **pnpm**.
+
 ## Install
 
 ### With Docker
@@ -7,31 +9,32 @@
 Install all dependencies.
 
 ```bash
-./build.sh initDev
+./build.sh init
 ```
+
+The `NPM_TOKEN` and `TIPTAP_PRO_TOKEN` environment variables are passed to the container: export them before running the command if your dependencies need them.
 
 ### Without Docker
 
 Install all dependencies.
 
 ```bash
-./build-noDocker.sh initDev
+./build.sh --no-docker init
+
+# or directly
+pnpm install
 ```
 
-or
-
-```bash
-node scripts/package.js && yarn install
-```
+`node scripts/package.cjs` updates the `@edifice.io/*` versions of `package.json` to the dist-tag matching the current git branch.
 
 ## Dev
 
 ### Start project
 
-Open your project with Vite Server + HMR at <http://localhost:3000>.
+Open your project with Vite Server + HMR at <http://localhost:4200>. API calls are proxied to the local platform (`http://localhost:8090`).
 
 ```bash
-yarn dev
+pnpm dev
 ```
 
 ### [Server Options](https://vitejs.dev/config/server-options.html)
@@ -40,54 +43,52 @@ You can change Vite Server by editing `vite.config.ts`
 
 ```bash
 server: {
-  host: "0.0.0.0",
-  port: 3000,
-  open: true // open the page on <http://localhost:3000> when dev server starts.
+  host: 'localhost',
+  port: 4200,
 }
 ```
 
 ### Lint
 
 ```bash
-yarn lint
+pnpm lint
 ```
 
 ### Prettier
 
 ```bash
-yarn format
+pnpm format
 ```
 
-### Lighthouse
-
-> LHCI will check if your app respect at least 90% of these categories: performance, a11y, Best practices and seo
+### Tests
 
 ```bash
-yarn lh
+pnpm test            # vitest
+pnpm test:coverage   # with coverage
+pnpm test:ui         # vitest UI
 ```
 
 ### Pre-commit
 
-When committing your work, `pre-commit` will start `yarn lint-staged`:
-
-> lint-staged starts lint + prettier
-
-```bash
-yarn pre-commit
-```
+When committing your work, the husky `pre-commit` hook runs `pnpm run pre-commit` (lint-staged: lint + prettier on staged files), then `pnpm run build`.
 
 ## Build
 
 TypeScript check + Vite Build
 
 ```bash
-yarn build
+pnpm build
+
+# with docker
+./build.sh build
 ```
 
 ## Preview
 
+Serves the build at <http://localhost:4300>.
+
 ```bash
-yarn preview
+pnpm preview
 ```
 
 ## License
