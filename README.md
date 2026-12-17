@@ -23,19 +23,20 @@ Sans Docker (Node/pnpm et Maven installés localement), `./build.sh` sans argume
 
 ## Configuration
 
-Dans le fichier `/mindmap/deployment/mindmap/conf.json.template` :
+Dans le fichier `backend/deployment/mindmap/conf.json.template` :
 
 Déclarer l'application dans la liste :
-
 <pre>
 {
-  "name": "net.atos~mindmap~0.2.0",
+  "name": "net.atos~mindmap~${mindmapVersion}",
   "config": {
     "main" : "net.atos.entng.mindmap.Mindmap",
     "port" : 8666,
+    "auto-redeploy": false,
     "app-name" : "Mindmap",
     "app-address" : "/mindmap",
     "app-icon" : "mindmap-large",
+    "app-type" : "END_USER",
     "host": "${host}",
     "ssl" : $ssl,
     "userbook-host": "${host}",
@@ -47,14 +48,7 @@ Déclarer l'application dans la liste :
 }
 </pre>
 
-Associer une route d'entée à la configuration du module proxy intégré (`"name": "net.atos~mindmap~0.2.0"`) :
-
-<pre>
-{
-  "location": "/mindmap",
-  "proxy_pass": "http://localhost:8666"
-}
-</pre>
+Il n'y a plus de route à déclarer : dans le springboard, Traefik envoie `/mindmap` au module, que vertx-service-launcher enregistre automatiquement (préfixe tiré de `path-prefix`, ou à défaut du nom de la classe `main` en minuscules).
 
 # Présentation du module
 
@@ -88,10 +82,4 @@ Un jsonschema permet de vérifier les données reçues par le serveur, il se tro
 
 ## Modèle front-end
 
-Le modèle Front-end manipule un objet model :
-
-- `Mindmaps` : Correspondant aux cartes mentales
-
-Il y a une collection globale :
-
-- `model.mindmaps.all` qui contient l'ensemble des objets `mindmap` synchronisé depuis le serveur.
+Le front est une application React + Vite (`frontend/src`, voir `frontend/README.md`). L'ancien front AngularJS (`frontend/old`, avec `model.mindmaps.all`) est encore copié dans le backend au build.
