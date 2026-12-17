@@ -9,15 +9,12 @@
 
 ## Build
 
-<pre>
-    yarn build
-    gradle install
-</pre>
-
-## Construction
+Le front (`frontend/`, voir `frontend/README.md`) est copié dans les ressources du backend avant le build Maven. Séquence suivie par la CI (`Jenkinsfile`), avec Docker :
 
 <pre>
-		gradle copyMod
+    cd frontend && ./build.sh clean init build && cd ..
+    # copie de frontend/dist et frontend/old dans backend/src/main/resources (voir Jenkinsfile)
+    cd backend && ./build.sh init clean install
 </pre>
 
 ## Déployer dans ent-core
