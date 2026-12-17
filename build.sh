@@ -54,7 +54,7 @@ if [ "$#" -eq 0 ]; then
   cp -R ./src/main/resources/notify ./src/main/resources/view/notify
 
   # Build .
-  ./build.sh --no-docker clean build
+  ./build.sh --no-docker clean install
 
   # Clean up - remove frontend/dist and backend/src/main/resources
   rm -rf ../frontend/dist

@@ -46,7 +46,11 @@ function clean() {
 }
 
 install () {
-  docker compose run --rm maven mvn $MVN_OPTS install -DskipTests
+  if [ "$NO_DOCKER" = "true" ] ; then
+    mvn $MVN_OPTS install -DskipTests
+  else
+    docker compose run --rm maven mvn $MVN_OPTS install -DskipTests
+  fi
 }
 
 test () {

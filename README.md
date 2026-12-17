@@ -17,6 +17,8 @@ Le front (`frontend/`, voir `frontend/README.md`) est copié dans les ressources
     cd backend && ./build.sh init clean install
 </pre>
 
+Sans Docker (Node/pnpm et Maven installés localement), `./build.sh` sans argument à la racine enchaîne les mêmes étapes.
+
 ## Déployer dans ent-core
 
 ## Configuration
